@@ -62,7 +62,7 @@ public class ClienteService {
 		try {
 			repo.deleteById(id);
 		} catch (DataIntegrityViolationException e) {
-			throw new DataIntegrityExcepition("Não é Possível Excluir uma Cliente que Possua Produtos");
+			throw new DataIntegrityExcepition("Não é Possível Excluir um Cliente que Possua Pedidos Relacionados");
 		}
 	}
 

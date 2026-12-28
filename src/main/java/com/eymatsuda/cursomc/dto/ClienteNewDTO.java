@@ -2,21 +2,42 @@ package com.eymatsuda.cursomc.dto;
 
 import java.io.Serializable;
 
+import org.hibernate.validator.constraints.Length;
+
+import com.eymatsuda.cursomc.services.validation.ClienteInsert;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+
+
+@ClienteInsert
 public class ClienteNewDTO implements Serializable{
 	private static final long serialVersionUID = 1L; 
-	
-	private Integer id;
+		
+	@NotEmpty(message="O campo nome é obrigatório")
+	@Length(min=5, max=1200, message="O tamanho deve ser entre 5 e 120 caracteres")
 	private String nome;
+	
+	@NotEmpty(message= "O campo email é um campo mandatório")
+	@Email(message= "Endereço de email Inválido")
 	private String email;
+
+	@NotEmpty(message= "O campo cpfOuCnpj é um campo mandatório")
 	private String cpfOuCnpj;
 	private Integer tipo; 
 	
+	@NotEmpty(message= "O campo logradouro é um campo mandatório")
 	private String logradouro;
+	
+	@NotEmpty(message= "O campo número é um campo mandatório")
 	private String numero;
 	private String complemento;
 	private String bairro;
+	
+	@NotEmpty(message= "O campo cep é um campo mandatório")
 	private String cep;
 	
+	@NotEmpty(message= "O campo telefone1 é um campo mandatório")
 	private String telefone1;
 	private String telefone2;
 	private String telefone3;
@@ -24,14 +45,6 @@ public class ClienteNewDTO implements Serializable{
 	private Integer cidadeId;
 	
 	public ClienteNewDTO() {
-	}
-
-	public Integer getId() {
-		return id;
-	}
-
-	public void setId(Integer id) {
-		this.id = id;
 	}
 
 	public String getNome() {
